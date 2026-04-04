@@ -1,6 +1,6 @@
 public class Point {
-    public float x;
-    public float y;
+    private float x;
+    private float y;
 
     public Point(){
         this.x = 0;
@@ -10,11 +10,32 @@ public class Point {
         this.x = x;
         this.y = y;
     }
+    public Point(Point other) {
+        this.x = other.x;
+        this.y = other.y;
+    }
+
+    public float getX() {
+        return x;
+    }
+
+    public void setX(float x) {
+        this.x = x;
+    }
+
+    public float getY() {
+        return y;
+    }
+
+    public void setY(float y) {
+        this.y = y;
+    }
+
     public String toString(){
         return "(" + x + ", " + y + ")";
     }
     public String toSvg(){
-        return "<circle r=\"5\" cx=\""+ x +"\" cy=\""+ y +"\"  fill=\"red\" />";
+        return "<circle r=\"5\" cx=\""+ x +"\" cy=\""+ y +"\" fill=\"red\" />";
     }
     public void translate(float dx, float dy){
         this.x = this.x + dx;
